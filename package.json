@@ -1,0 +1,5 @@
+{
+  "name":"dawa-saathi","version":"0.1.0","private":true,
+  "engines":{"node":">=24.0.0"},
+  "scripts":{"start":"node server.mjs","test":"node --test tests/*.test.mjs","bundle":"node bundle.mjs","e2e":"python3 tests/browser.py"}
+}

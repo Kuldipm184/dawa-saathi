@@ -1,0 +1,57 @@
+name: Test and build pilot
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm test && npm run bundle
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: npm run e2e
+  android:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.11.1'}
+      - name: Configure client and optional messaging
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL || 'https://pilot.invalid' }}
+          GOOGLE_CONFIG: ${{ secrets.GOOGLE_SERVICES_BASE64 }}
+        run: |
+          node bundle.mjs --native
+          if [ -n "$GOOGLE_CONFIG" ]; then
+            printf '%s' "$GOOGLE_CONFIG" | base64 --decode > android/app/google-services.json
+          fi
+      - run: gradle -p android assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug
+          path: android/app/build/outputs/apk/debug/*.apk
+  ios:
+    runs-on: macos-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: node bundle.mjs --native
+        env:
+          PUBLIC_URL: ${{ vars.PUBLIC_URL || 'https://pilot.invalid' }}
+      - run: brew install xcodegen
+      - working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild -project DawaSaathi.xcodeproj -scheme DawaSaathi -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

@@ -1,0 +1,17 @@
+data/
+*.sqlite*
+.env*
+node_modules/
+*.p8
+*.jks
+google-services.json
+*-adminsdk-*.json
+.gradle/
+local.properties
+build/
+DerivedData/
+*.xcodeproj/
+android/app/src/main/assets/
+ios/Saathi/Web/
+*.log
+__pycache__/

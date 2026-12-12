@@ -1,0 +1,30 @@
+✔ two client API, consent, sharing, restart, isolated families and erasure (379.830608ms)
+✔ US gap advances to 03:00, fall fold selects the first occurrence (1.795546ms)
+✔ schedule in gap records the adjustment (2.533041ms)
+✔ mixed schedule matches pilot date bounds and weekdays (14.86655ms)
+✔ every N days, deduplication, five minutes apart (2.53469ms)
+✔ consent gates dose creation and caregiver alerts (1.050658ms)
+✔ alert sequence normal (1.96883ms)
+✔ alert sequence important (0.86434ms)
+✔ acknowledgment suppresses secondary escalation (0.718618ms)
+✔ no duplicate refill decrement, latest action wins, retain all events (1.588391ms)
+✔ offline action beats timeout, caregiver override tracked separately (0.85962ms)
+✔ paused schedule excludes doses through resume, editing keeps past (1.605821ms)
+✔ snooze crosses midnight and preserves original scheduled day (0.69674ms)
+✔ care receiver quiet hours delay escalation, important overrides (1.333982ms)
+✔ caregiver quiet hours defer normal push and respect acknowledgments (0.781791ms)
+✔ private mode hides activity, blocks overrides and prevents retrospective sharing (1.080567ms)
+✔ viewer cannot modify medicines, impersonate parent or confirm a dose (0.563624ms)
+✔ travel to US preserves wall clock, clock skew visible (0.616128ms)
+✔ trial starts on second medicine, weekly report issued once (1.590003ms)
+✔ private mode does not erase earlier public history (0.507708ms)
+✔ daily latency uses device receipts and keeps missing deliveries visible (0.750779ms)
+✔ caregiver profile correction validates international phone format (0.618534ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 533.264263
