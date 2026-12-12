@@ -1,16 +1,16 @@
 plugins {
-    id("com.android.application") version "8.9.2"
+    id("com.android.application") version "8.10.1"
     id("org.jetbrains.kotlin.android") version "2.1.20"
     id("com.google.gms.google-services") version "4.4.2" apply false
 }
 if (file("google-services.json").exists()) apply(plugin="com.google.gms.google-services")
 android {
     namespace = "care.dawa.saathi"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "care.dawa.saathi"
         minSdk = 27
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "0.1.0"
     }

@@ -24,7 +24,7 @@ The server checks authorization for every operation. Admins can change schedules
 
 ## Android project
 
-Use Android Studio, JDK 17, Android SDK 35 and Gradle 8.11.1. Run the following from the repository root with the real staging origin.
+Use Android Studio, JDK 17, Android SDK 36 and Gradle 8.11.1. Run the following from the repository root with the real staging origin.
 
 ```sh
 PUBLIC_URL=https://pilot.example.org node bundle.mjs --native
@@ -35,7 +35,7 @@ For FCM, register the app ID `care.dawa.saathi` in the correct Firebase project 
 
 ## iPhone project
 
-On a Mac with Xcode and XcodeGen installed, use the following commands from the project root.
+On a Mac with Xcode 26 or later and XcodeGen installed, use the following commands from the project root.
 
 ```sh
 PUBLIC_URL=https://pilot.example.org node bundle.mjs --native
